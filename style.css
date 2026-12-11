@@ -34,15 +34,16 @@ p { margin: 0 0 20px; }
 .lang-button { border: 0; background: transparent; color: var(--ink); cursor: pointer; font-family: var(--sans); font-size: 15px; padding: 8px 0; }
 .lang-button:hover { text-decoration: underline; text-underline-offset: .22em; }
 
-.bio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); align-items: center; gap: 80px; padding-block: 72px; }
-.bio-copy { max-width: 560px; }
+.bio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 64px; padding-block: 72px; }
 .bio-copy p:last-child { margin-bottom: 0; }
 .portrait { display: block; width: 100%; height: auto; }
 .page-main { padding-block: 56px 80px; }
 .page-heading { margin-bottom: 40px; }
 .page-heading h1 { margin-bottom: 0; }
-.book-layout { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); align-items: start; gap: 64px; }
-.book-cover { display: block; width: 100%; height: auto; }
+.book-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 48px; }
+.book-aside h2 { margin-bottom: 4px; }
+.book-type { margin-bottom: 16px; color: var(--muted); }
+.book-cover { display: block; width: 160px; height: auto; }
 .book-copy { max-width: 650px; }
 .book-excerpt { margin: 24px 0; padding-inline-start: 20px; border-inline-start: 2px solid var(--line); font-family: "Noto Naskh Arabic", Georgia, serif; }
 .book-excerpt p { margin: 0; }
@@ -84,8 +85,8 @@ p { margin: 0 0 20px; }
   .bio, .book-layout, .contact-layout { grid-template-columns: 1fr; }
   .bio { gap: 32px; padding-block: 36px; }
   .portrait { max-width: 360px; }
-  .book-layout { gap: 32px; }
-  .book-cover { max-width: 280px; }
+  .book-layout { gap: 24px; }
+  .book-cover { width: 120px; }
   .page-main { padding-block: 36px 56px; }
   .page-heading { margin-bottom: 28px; }
   .footer-inner { flex-wrap: wrap; padding-block: 24px; gap: 16px; }
