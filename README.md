@@ -4,7 +4,7 @@ An Arabic-first author website, with an English translation. The site is made of
 
 To publish it, choose the branch containing the site and the `/ (root)` folder under **Settings → Pages → Build and deployment**.
 
-The homepage shows the bio and a cropped, optimized portrait in `assets/portrait.jpg`. Text is Arabic by default; English translations are stored in `data-en` attributes. The language switch also updates image descriptions and page direction.
+The homepage shows the bio and a cropped, optimized portrait in `assets/portrait.jpg`. A close-up of the same portrait is used for the site favicon (`favicon.ico`). Text is Arabic by default; English translations are stored in `data-en` attributes. The language switch also updates image descriptions and page direction.
 
 The blog menu item links directly to WordPress. `blog.html` redirects older links there. Performances use an embedded YouTube player, with a direct YouTube link as an alternative.
 
