@@ -8,7 +8,7 @@ The homepage shows the bio and a cropped, optimized portrait in `assets/portrait
 
 The blog menu item links directly to WordPress. `blog.html` redirects older links there. Performances use an embedded YouTube player, with a direct YouTube link as an alternative.
 
-The book cover loads from the publisher's website. The excerpt stays in Arabic in both language views; the book page includes publisher and Goodreads links.
+The book cover is saved in `assets/book-cover.jpg`. The excerpt stays in Arabic in both language views; the book page includes publisher and Goodreads links.
 
 Typography uses Noto Naskh Arabic and Source Serif 4 for text, with IBM Plex Sans Arabic and Source Sans 3 for navigation and forms. Fonts load from Google Fonts, with local serif and sans-serif fallbacks.
 
