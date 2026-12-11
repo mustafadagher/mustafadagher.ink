@@ -3,6 +3,8 @@
   translated.forEach((element) => { element.dataset.ar = element.textContent; });
   const labels = document.querySelectorAll("[data-en-label]");
   labels.forEach((element) => { element.dataset.arLabel = element.getAttribute("aria-label"); });
+  const images = document.querySelectorAll("[data-en-alt]");
+  images.forEach((element) => { element.dataset.arAlt = element.alt; });
 
   function setLanguage(language) {
     const english = language === "en";
@@ -14,6 +16,9 @@
     });
     labels.forEach((element) => {
       element.setAttribute("aria-label", english ? element.dataset.enLabel : element.dataset.arLabel);
+    });
+    images.forEach((element) => {
+      element.alt = english ? element.dataset.enAlt : element.dataset.arAlt;
     });
     document.querySelector(".lang-button").textContent = english ? "العربية" : "English";
     try { localStorage.setItem("language", language); } catch (_) { /* Browsing without storage is supported. */ }
