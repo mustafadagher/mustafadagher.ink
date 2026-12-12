@@ -31,6 +31,17 @@
     setLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
   });
 
+  const filterButtons = document.querySelectorAll(".filter-button");
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      document.querySelectorAll(".performance[data-category]").forEach((item) => {
+        item.hidden = filter !== "all" && item.dataset.category !== filter;
+      });
+    });
+  });
+
   const form = document.querySelector(".contact-form");
   if (form) {
     form.addEventListener("submit", (event) => {
