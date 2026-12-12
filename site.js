@@ -32,15 +32,55 @@
   });
 
   const filterButtons = document.querySelectorAll(".filter-button");
+  const performances = document.querySelectorAll(".performance[data-category]");
+  const filterTags = document.querySelectorAll(".performance-tag");
+  const languageFilter = document.querySelector("#recording-language");
+  const yearFilter = document.querySelector("#recording-year");
+  const emptyMessage = document.querySelector(".filter-empty");
+  let categoryFilter = "all";
+
+  function applyFilters() {
+    const filters = {
+      category: categoryFilter,
+      language: languageFilter.value,
+      year: yearFilter.value
+    };
+    filterButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === filters.category));
+    });
+    filterTags.forEach((tag) => {
+      tag.setAttribute("aria-pressed", String(tag.dataset.filterValue === filters[tag.dataset.tagFilter]));
+    });
+    let visibleCount = 0;
+    performances.forEach((item) => {
+      item.hidden = (filters.category !== "all" && item.dataset.category !== filters.category)
+        || (filters.language !== "all" && item.dataset.language !== filters.language)
+        || (filters.year !== "all" && item.dataset.date.slice(0, 4) !== filters.year);
+      if (!item.hidden) visibleCount++;
+    });
+    emptyMessage.hidden = visibleCount !== 0;
+  }
+
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      filterButtons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
-      document.querySelectorAll(".performance[data-category]").forEach((item) => {
-        item.hidden = filter !== "all" && item.dataset.category !== filter;
-      });
+      categoryFilter = button.dataset.filter;
+      applyFilters();
     });
   });
+  filterTags.forEach((tag) => {
+    tag.addEventListener("click", () => {
+      const value = tag.dataset.filterValue;
+      if (tag.dataset.tagFilter === "category") categoryFilter = value;
+      if (tag.dataset.tagFilter === "language") languageFilter.value = value;
+      if (tag.dataset.tagFilter === "year") yearFilter.value = value;
+      applyFilters();
+    });
+  });
+  if (languageFilter && yearFilter) {
+    languageFilter.addEventListener("change", applyFilters);
+    yearFilter.addEventListener("change", applyFilters);
+    applyFilters();
+  }
 
   const form = document.querySelector(".contact-form");
   if (form) {
