@@ -69,7 +69,7 @@
   });
   filterTags.forEach((tag) => {
     tag.addEventListener("click", () => {
-      const value = tag.dataset.filterValue;
+      const value = tag.getAttribute("aria-pressed") === "true" ? "all" : tag.dataset.filterValue;
       if (tag.dataset.tagFilter === "category") categoryFilter = value;
       if (tag.dataset.tagFilter === "language") languageFilter.value = value;
       if (tag.dataset.tagFilter === "year") yearFilter.value = value;
